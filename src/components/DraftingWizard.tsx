@@ -42,6 +42,13 @@ export default function DraftingWizard({ activeDocumentType }: { activeDocumentT
     // reset draft sections
   }, [activeDocumentType]);
 
+  const handleAutoFill = () => {
+    setClientName('Atlas Health Systems');
+    setOutputStyle('executive');
+    setSelectedTemplate('strategy');
+    setProjectGoals('- Redesign core patient portal interface for modern web\n- Strict WCAG accessibility compliance required\n- Budget ceiling: $150,000\n- Primary objective: decrease support call volume by 25%\n- Timeline: Must launch before Q4 open enrollment');
+  };
+
   const handleGenerate = () => {
     if (!clientName || !projectGoals) return;
     setStep('processing');
@@ -152,7 +159,13 @@ export default function DraftingWizard({ activeDocumentType }: { activeDocumentT
                 />
               </div>
 
-              <div style={{ marginTop: '1rem' }}>
+              <div className="flex-row gap-sm" style={{ marginTop: '1rem' }}>
+                <button 
+                  className="btn btn-outline" 
+                  onClick={handleAutoFill}
+                >
+                  ✨ Auto-Fill Demo Data
+                </button>
                 <button 
                   className="btn btn-primary" 
                   onClick={handleGenerate}
